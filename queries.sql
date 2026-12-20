@@ -1,15 +1,15 @@
 -- Query 1
 SELECT
-  b.id    AS booking_id,
-  u.name  AS attendee_name,
-  e.id    AS event_id,
+  b.id AS booking_id,
+  u.name AS attendee_name,
+  e.id AS event_id,
   e.title AS event_title,
   b.tickets_booked,
   b.total_price,
   b.status
 FROM bookings b
-INNER JOIN users  u ON b.attendee_id = u.id
-INNER JOIN events e ON b.event_id    = e.id
+INNER JOIN users u ON b.attendee_id = u.id
+INNER JOIN events e ON b.event_id = e.id
 ORDER BY b.id ASC;
 
 -- Query 2
@@ -33,17 +33,17 @@ SELECT
   e.price
 FROM events e
 WHERE e.category = 'tech'
-  AND e.available_seats >= 1
-  AND e.date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
+AND e.available_seats >= 1
+AND e.date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
 ORDER BY e.date ASC, e.id ASC;
 
 -- Query 4
 SELECT
-  e.id    AS event_id,
+  e.id AS event_id,
   e.title,
-  COUNT(*)              AS confirmed_bookings,
+  COUNT(*) AS confirmed_bookings,
   SUM(b.tickets_booked) AS tickets_sold,
-  SUM(b.total_price)    AS revenue
+  SUM(b.total_price) AS revenue
 FROM events e
 INNER JOIN bookings b ON b.event_id = e.id
 WHERE b.status = 'confirmed'
